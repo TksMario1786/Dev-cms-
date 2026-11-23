@@ -1,0 +1,34 @@
+CREATE TABLE IF NOT EXISTS posts (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'published',
+    category VARCHAR(120) NOT NULL DEFAULT 'Desarrollo Full Stack',
+    tags JSON NOT NULL DEFAULT '[]',
+    author VARCHAR(120) NOT NULL DEFAULT 'Miguel Trejo',
+    excerpt TEXT NOT NULL,
+    content TEXT NOT NULL,
+    blocks JSON NOT NULL DEFAULT '[]',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS activity_logs (
+    id SERIAL PRIMARY KEY,
+    event_name VARCHAR(120) NOT NULL DEFAULT 'navigation_view',
+    target VARCHAR(255) NOT NULL DEFAULT '/',
+    meta JSON NOT NULL DEFAULT '{}',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS cms_settings (
+    key VARCHAR(80) PRIMARY KEY,
+    value JSON NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(160) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    message TEXT NOT NULL,
+    status VARCHAR(16) NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
