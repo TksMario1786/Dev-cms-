@@ -1,0 +1,48 @@
+DEFAULT_LANDING_CONFIG = {
+    "heroBadge": "DESARROLLADOR FULL STACK · NEXT.JS · FASTAPI",
+    "heroTitle": "Miguel Trejo | Full Stack Developer",
+    "heroSubtitle": "Desarrollador Full Stack con enfoque en Next.js, FastAPI, Java, Kotlin y PostgreSQL.",
+    "ctaText": "Explorar Dev-Blog ->",
+    "ctaHref": "/blog",
+    "secondaryCtaText": "Contactar",
+    "secondaryCtaHref": "#contacto",
+    "aboutEyebrow": "01 / SOBRE MÍ",
+    "aboutHeading": "Desarrollo de software Full Stack",
+    "aboutItems": [
+        {
+            "id": 1,
+            "title": "Desarrollo Full Stack",
+            "body": "Desarrollo de aplicaciones web con Next.js en el frontend y FastAPI en el backend.",
+        },
+        {
+            "id": 2,
+            "title": "Tecnologías y datos",
+            "body": "Trabajo con Java, Kotlin y PostgreSQL para desarrollar servicios y soluciones basadas en datos.",
+        },
+    ],
+    "stackEyebrow": "02 / STACK TÉCNICO",
+    "stackHeading": "Tecnologías principales",
+    "stackItems": [
+        {
+            "id": 1,
+            "title": "Frontend",
+            "body": "Desarrollo de interfaces web con Next.js.",
+            "techs": ["Next.js"],
+        },
+        {
+            "id": 2,
+            "title": "Backend y datos",
+            "body": "Desarrollo de APIs y persistencia con FastAPI, Java, Kotlin y PostgreSQL.",
+            "techs": ["FastAPI", "Java", "Kotlin", "PostgreSQL"],
+        },
+    ],
+    "blogEyebrow": "03 / PUBLICACIONES TÉCNICAS",
+    "blogCardTitle": "Casos de Estudio & Dev-Blog",
+    "blogCardBody": "Lee mis artículos técnicos sobre desarrollo Full Stack, APIs y bases de datos.",
+    "blogCardCta": "Ir al Dev-Blog ->",
+    "contactEyebrow": "04 / CONTACTO",
+    "contactHeading": "Construyamos algo juntos",
+    "contactBody": "¿Tienes un proyecto web? Escríbeme para conversar sobre soluciones Full Stack con Next.js, FastAPI, Java, Kotlin y PostgreSQL.",
+    "contactCtaText": "Enviar Correo Electrónico",
+    "contactHref": "mailto:henri.miguel.trejo@gmail.com",
+}
