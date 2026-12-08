@@ -14,6 +14,7 @@ from app.landing.api.router import router as landing_router
 from app.landing.infrastructure import orm as landing_orm  # noqa: F401
 from app.posts.api.router import router as posts_router
 from app.posts.infrastructure import orm as posts_orm  # noqa: F401
+from app.static_generator.api.router import router as static_generator_router
 from app.shared.domain.errors import DomainValidationError, NotFoundError
 from app.shared.infrastructure.database import Base, engine
 
@@ -50,6 +51,7 @@ app.include_router(posts_router)
 app.include_router(activity_router)
 app.include_router(landing_router)
 app.include_router(contact_router)
+app.include_router(static_generator_router)
 
 
 @app.get("/")

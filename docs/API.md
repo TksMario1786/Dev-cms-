@@ -69,7 +69,7 @@ Los errores de validación de FastAPI devuelven `detail` como lista, indicando e
 
 ## Resumen de endpoints
 
-14 endpoints, agrupados por módulo. Las escrituras de posts/landing y la gestión de la bandeja de contacto requieren `X-API-Key`; `POST /api/contact` y `POST /api/activity` son públicos.
+18 endpoints, agrupados por módulo. Las escrituras de posts/landing y la gestión de la bandeja de contacto requieren `X-API-Key`; `POST /api/contact`, `POST /api/activity` y la generación estática son públicos.
 
 | Método | Ruta | Descripción | Éxito |
 | --- | --- | --- | --- |
@@ -81,6 +81,10 @@ Los errores de validación de FastAPI devuelven `detail` como lista, indicando e
 | `DELETE` | `/api/posts/{post_id}` | Elimina una publicación | 200 |
 | `GET` | `/api/landing` | Lee la configuración de la Landing | 200 |
 | `PUT` | `/api/landing` | Guarda la configuración de la Landing | 200 |
+| `GET` | `/api/static/landing` | Genera HTML estático de la Landing | 200 |
+| `GET` | `/api/static/blog` | Genera HTML estático de los artículos publicados | 200 |
+| `GET` | `/api/static/posts/{post_id}` | Genera HTML estático de una publicación | 200 |
+| `GET` | `/api/static/export-zip` | Descarga el sitio estático completo en ZIP | 200 |
 | `POST` | `/api/contact` | Recibe un mensaje público de contacto | 201 |
 | `GET` | `/api/contact` | Lista mensajes; requiere `X-API-Key` | 200 |
 | `PATCH` | `/api/contact/{message_id}` | Actualiza el estado; requiere `X-API-Key` | 200 |
@@ -285,6 +289,28 @@ curl -X PUT http://localhost:8000/api/landing \
 - **401 / 503**: clave ausente/incorrecta o no configurada en el servidor.
 
 El cuerpo debe incluir todas las claves conocidas del objeto completo (puedes obtenerlo con `GET /api/landing` y editarlo antes del `PUT`). Se aceptan y persisten también claves adicionales en el objeto `config` para dar compatibilidad con los campos del portafolio y futuras extensiones. Las formas de `aboutItems` y `stackItems` siguen validándose; no se aceptan configuraciones parciales.
+
+## Generador de sitio estático
+
+Los endpoints públicos `/api/static` generan HTML autocontenido en memoria, sin escribir archivos en el servidor. El contenido dinámico se escapa como texto HTML y los enlaces solo aceptan URL HTTP(S) o rutas relativas seguras.
+
+### `GET /api/static/landing`
+
+Genera la landing a partir de la configuración guardada (o de los valores por defecto si aún no existe). Soporta `profileImage` como URL o imagen `data:image/...;base64,...`; muestra biografía, habilidades (`skills` o `stackItems`), proyectos y certificados cuando están configurados.
+
+El parámetro opcional `download=true` descarga el archivo como `landing.html`.
+
+### `GET /api/static/blog`
+
+Genera el índice de publicaciones publicadas, ordenadas por fecha más reciente, con enlaces relativos a `posts/post-{id}.html`. `download=true` descarga `blog.html`.
+
+### `GET /api/static/posts/{post_id}`
+
+Genera el HTML de una publicación por su ID. Los bloques estructurados del editor se representan como contenido HTML seguro. Si no existen bloques, se formatean los encabezados, notas y bloques de código del texto. Devuelve `404` con `{ "detail": "Artículo no encontrado" }` si el ID no existe. `download=true` descarga `post-{post_id}.html`.
+
+### `GET /api/static/export-zip`
+
+Descarga `devblog-static-site.zip`, generado en memoria, con `index.html`, `blog.html` y una página bajo `posts/` por cada publicación publicada.
 
 ## Bandeja de Mensajes (Contacto)
 
